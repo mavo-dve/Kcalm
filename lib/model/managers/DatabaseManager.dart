@@ -1,6 +1,7 @@
 import 'package:kcalm/model/objects/DiaryEntry.dart';
 import 'package:kcalm/model/objects/Food.dart';
 import 'package:kcalm/model/objects/UserProfile.dart';
+import 'package:kcalm/model/objects/WeightEntry.dart';
 import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite/sqflite.dart';
@@ -182,6 +183,19 @@ class DatabaseManager{
       'data_ms': giorno.millisecondsSinceEpoch,
       'registrato_ms': oggi.millisecondsSinceEpoch
     });
+  }
+
+  ///tutte le pesate, dalla più vecchia a quella recente
+  Future<List<WeightEntry>> pesate() async{
+    final db = await _initDatabase();
+    final righe = await db.rawQuery(
+      'SELECT id, peso_kg, data_ms FROM pesi ORDER BY data_ms ASC, registrato_ms ASC, id ASC'
+    );
+    return righe.map((r) => WeightEntry(
+      id: r['id'] as int,
+      pesoKg: (r['peso_kg'] as num).toDouble(),
+      data: DateTime.fromMillisecondsSinceEpoch(r['data_ms'] as int),
+    )).toList();
   }
 
   ///aggiorno il profilo

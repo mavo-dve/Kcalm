@@ -73,5 +73,12 @@
   "no_nutrients": "Nutrition facts not available for this product",
 
   "scan_barcode": "Scan barcode",
-  "scan_hint": "Fit the barcode inside the frame"
+  "scan_hint": "Fit the barcode inside the frame",
+
+  "new_weight": "New weigh-in",
+  "current_weight": "Current weight",
+  "to_goal": "to goal",
+  "goal_reached": "Goal reached!",
+  "cancel": "Cancel",
+  "save": "Save"
 }

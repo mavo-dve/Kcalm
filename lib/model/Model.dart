@@ -4,6 +4,7 @@ import 'package:kcalm/model/managers/DatabaseManager.dart';
 import 'package:kcalm/model/managers/RestManager.dart';
 import 'package:kcalm/model/objects/Food.dart';
 import 'package:kcalm/model/objects/FoodSearchResult.dart';
+import 'package:kcalm/model/objects/WeightEntry.dart';
 
 
 class Model{ //SINGLETON
@@ -32,4 +33,5 @@ class Model{ //SINGLETON
   Future<List<DiaryEntry>> vociDelGiorno(DateTime giorno) => _databaseManager.vociDelGiorno(giorno);
   Future<List<FoodSearchResult>> cercaAlimenti(String testo) => _restManager.cercaAlimenti(testo);
   Future<Food?> foodDaBarCode(String barcode) => _restManager.foodDaBarCode(barcode);
+  Future<List<WeightEntry>> pesate() => _databaseManager.pesate();
 }

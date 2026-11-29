@@ -116,6 +116,30 @@ void main(){
       expect(await manager.vociDelGiorno(DateTime(2026, 11, 6)), isEmpty);
       expect((await manager.vociDelGiorno(DateTime(2026, 11, 5))).length, 1);
     });
+
+    test('pesate restituisce la prima pesata del profilo', () async{
+      await manager.creaProfilo(profilo);
+
+      final pesate = await manager.pesate();
+      expect(pesate.length, 1);
+      expect(pesate.first.pesoKg, 74.2);
+    });
+
+    test('pesate va dalla più vecchia alla più recente', () async{
+      await manager.creaProfilo(profilo);
+      await manager.aggiungiPesata(73.5);
+      await manager.aggiungiPesata(73);
+
+      final pesate = await manager.pesate();
+      expect(pesate.map((p) => p.pesoKg).toList(), [74.2, 73.5, 73]);
+    });
+
+    test('un peso senza decimali viene letto come double', () async{
+      await manager.creaProfilo(profilo);
+      await manager.aggiungiPesata(72);
+
+      expect((await manager.pesate()).last.pesoKg, 72.0);
+    });
   });
 
 }
