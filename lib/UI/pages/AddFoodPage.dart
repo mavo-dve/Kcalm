@@ -1,7 +1,10 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:kcalm/UI/behaviors/AppLocalizations.dart';
+import 'package:kcalm/UI/widgets/sheets/FoodDetailSheet.dart';
 import 'package:kcalm/model/Model.dart';
+import 'package:kcalm/model/objects/Enums.dart';
+import 'package:kcalm/model/objects/Food.dart';
 import 'package:kcalm/model/objects/FoodSearchResult.dart';
 
 class AddFoodPage extends StatefulWidget {
@@ -17,6 +20,7 @@ class _AddFoodPageState extends State<AddFoodPage> {
   List<FoodSearchResult> _risultati = [];
   bool _caricamento = false;
   String? _errore;
+  String? _codiceInApertura;
 
   void _testoCambiato(String testo){
     _timer?.cancel();
@@ -47,6 +51,46 @@ class _AddFoodPageState extends State<AddFoodPage> {
       setState(() => _errore = 'errore_ricerca');
     }finally{
       if(mounted) setState(()=> _caricamento=false);
+    }
+  }
+
+  Future<Food?> _leggiAlimento(String codice) async{
+    try{
+      return await Model.instance.foodDaBarCode(codice);
+    }catch(e){
+      return null; // senza rete da prodotto non disponobile
+    }
+  }
+
+  Future<void> _apriAlimento(FoodSearchResult risultato) async{
+    final testi = AppLocalizations.of(context);
+    final messaggi = ScaffoldMessenger.of(context);
+
+    setState(()=> _codiceInApertura = risultato.codiceBarre);
+    final alimento = await _leggiAlimento(risultato.codiceBarre);
+    if(!mounted) return;
+    setState(()=> _codiceInApertura = null);
+
+    if(alimento == null){
+      messaggi.showSnackBar(SnackBar(
+        content: Text(testi.translate('no_nutrients')),
+      ));
+      return;
+    }
+
+    final aggiunto = await showModalBottomSheet<bool>(
+        context: context,
+        isScrollControlled: true, //foglio slae sopra la testiera
+        showDragHandle: true,
+        builder: (_) => FoodDetailSheet(
+            alimento: alimento,
+            pastoIniziale: MealType.daOrario(DateTime.now())
+        )
+    );
+    if(aggiunto == true){
+      messaggi.showSnackBar(SnackBar(
+          content: Text(testi.translate('food_added'))
+      ));
     }
   }
 
@@ -99,8 +143,12 @@ class _AddFoodPageState extends State<AddFoodPage> {
         return ListTile(
           title: Text(risultato.nome.isEmpty ? '-' : risultato.nome),
           subtitle: risultato.marca == null ? null : Text(risultato.marca!),
-          trailing: const Icon(Icons.chevron_right),
-          onTap: () {}, // foodDaBarCode + foglio grammi
+          trailing: _codiceInApertura == risultato.codiceBarre ? const SizedBox(
+            width: 20,
+            height:20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          ) : const Icon(Icons.chevron_right),
+          onTap: _codiceInApertura == null ? () => _apriAlimento(risultato) : null, // foodDaBarCode + foglio grammi
         );
       }
     );

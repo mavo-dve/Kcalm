@@ -29,7 +29,16 @@ enum MealType {
   colazione,
   pranzo,
   cena,
-  spuntino
+  spuntino;
+
+  //pasto suggerito in base all'ora
+  static MealType daOrario(DateTime momento){
+    final ora = momento.hour;
+    if(ora >= 5 && ora <11) return colazione;
+    if(ora >= 11 && ora <15) return pranzo;
+    if(ora >= 18 && ora <22) return cena;
+    return spuntino;
+  }
 }
 
 /// Unità di misura

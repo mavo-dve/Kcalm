@@ -61,5 +61,14 @@
   "search_food": "Search for a food",
   "search_hint": "Type at least 2 letters to search",
   "no_results": "No results",
-  "errore_ricerca": "Search failed, check your connection"
+  "errore_ricerca": "Search failed, check your connection",
+
+  "quantity": "Amount",
+  "errore_quantita": "Enter an amount between 1 and 5000",
+  "carbs": "Carbs",
+  "protein": "Protein",
+  "fat": "Fat",
+  "add_to_diary": "Add to diary",
+  "food_added": "Added to diary",
+  "no_nutrients": "Nutrition facts not available for this product"
 }

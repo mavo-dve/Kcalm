@@ -62,4 +62,13 @@
   "search_hint": "Scrivi almeno 2 lettere per cercare",
   "no_results": "Nessun risultato",
   "errore_ricerca": "Ricerca non riuscita, controlla la connessione",
+
+  "quantity": "Quantità",
+  "errore_quantita": "Inserisci una quantità tra 1 e 5000",
+  "carbs": "Carboidrati",
+  "protein": "Proteine",
+  "fat": "Grassi",
+  "add_to_diary": "Aggiungi al diario",
+  "food_added": "Aggiunto al diario",
+  "no_nutrients": "Valori nutrizionali non disponibili per questo prodotto"
 }
