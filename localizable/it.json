@@ -73,5 +73,12 @@
   "no_nutrients": "Valori nutrizionali non disponibili per questo prodotto",
 
   "scan_barcode": "Scansiona codice a barre",
-  "scan_hint": "Inquadra il codice a barre nel riquadro"
+  "scan_hint": "Inquadra il codice a barre nel riquadro",
+
+  "new_weight": "Nuova pesata",
+  "current_weight": "Peso attuale",
+  "to_goal": "all'obiettivo",
+  "goal_reached": "Obiettivo raggiunto!",
+  "cancel": "Annulla",
+  "save": "Salva"
 }
