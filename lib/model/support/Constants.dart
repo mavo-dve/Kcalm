@@ -17,4 +17,10 @@ class ConfigDatabase {
   static const int versione = 1;
 }
 
-
+/// API OPEN FOOD FACT
+class ConfigApi{
+  ConfigApi._();
+  static const String urlRicerca ='https://search.openfoodfacts.org/search';
+  static const String urlFood='https://world.openfoodfacts.org/api/v2/product';
+  static const String userAgent = 'Kcalm/1.0 (https://github.com/mavo-dve/Kcalm)';
+}
