@@ -56,5 +56,10 @@
   "meal_pranzo": "Lunch",
   "meal_cena": "Dinner",
   "meal_spuntino": "Snack",
-  "no_meal": "No food yet"
+  "no_meal": "No food yet",
+
+  "search_food": "Search for a food",
+  "search_hint": "Type at least 2 letters to search",
+  "no_results": "No results",
+  "errore_ricerca": "Search failed, check your connection"
 }
