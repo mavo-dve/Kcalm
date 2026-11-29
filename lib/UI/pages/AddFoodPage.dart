@@ -8,7 +8,12 @@ import 'package:kcalm/model/objects/Food.dart';
 import 'package:kcalm/model/objects/FoodSearchResult.dart';
 
 class AddFoodPage extends StatefulWidget {
-  const AddFoodPage({super.key});
+  final MealType? pasto; // nulla quando apro dalla scheda Aggiungi
+
+  const AddFoodPage({
+    super.key,
+    this.pasto,
+  });
 
   @override
   State<AddFoodPage> createState() => _AddFoodPageState();
@@ -84,13 +89,14 @@ class _AddFoodPageState extends State<AddFoodPage> {
         showDragHandle: true,
         builder: (_) => FoodDetailSheet(
             alimento: alimento,
-            pastoIniziale: MealType.daOrario(DateTime.now())
+            pastoIniziale: widget.pasto ?? MealType.daOrario(DateTime.now())
         )
     );
     if(aggiunto == true){
       messaggi.showSnackBar(SnackBar(
           content: Text(testi.translate('food_added'))
       ));
+      if (widget.pasto != null && mounted) Navigator.pop(context);
     }
   }
 
@@ -107,7 +113,7 @@ class _AddFoodPageState extends State<AddFoodPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(testi.translate('add')),
+        title: Text(widget.pasto == null ? testi.translate('add') : '${testi.translate('add')} · ${testi.translate('meal_${widget.pasto!.name}')}'),
         bottom: PreferredSize(
             preferredSize: const Size.fromHeight(72),
             child: Padding(
@@ -116,6 +122,7 @@ class _AddFoodPageState extends State<AddFoodPage> {
                 controller: _controller,
                 hintText: testi.translate('search_food'),
                 leading: const Icon(Icons.search),
+                autoFocus: widget.pasto != null,
                 onChanged: _testoCambiato
               ),
             )

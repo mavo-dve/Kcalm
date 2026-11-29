@@ -8,6 +8,7 @@ import 'package:kcalm/model/providers/DiaryProvider.dart';
 import 'package:kcalm/model/providers/ProfileProvider.dart';
 import 'package:kcalm/model/providers/SelectedDayProvider.dart';
 import 'package:kcalm/model/support/extensions/DiaryTotals.dart';
+import 'package:kcalm/UI/pages/AddFoodPage.dart';
 
 class DiaryPage extends ConsumerStatefulWidget {
   const DiaryPage({super.key});
@@ -111,9 +112,9 @@ class _DiaryPageState extends ConsumerState<DiaryPage> {
                     titolo: testi.translate('meal_${meal.name}'),
                     icona: _iconaMeal(meal),
                     voci: vociDelGiorno.where((v)=> v.pasto == meal).toList(),
-                    onAggiungi: (){
-                      /* pagina di aggiunta */
-                    }
+                    onAggiungi: () => Navigator.push(
+                      context, MaterialPageRoute(builder: (_) => AddFoodPage(pasto: meal))
+                    )
                 ),
             ],
           );
@@ -140,4 +141,5 @@ class _DiaryPageState extends ConsumerState<DiaryPage> {
     MealType.cena => Icons.dinner_dining_outlined,
     MealType.spuntino => Icons.cookie_outlined
   };
+
 }
