@@ -1,6 +1,10 @@
 import 'package:kcalm/model/objects/DiaryEntry.dart';
 import 'package:kcalm/model/objects/UserProfile.dart';
 import 'package:kcalm/model/managers/DatabaseManager.dart';
+import 'package:kcalm/model/managers/RestManager.dart';
+import 'package:kcalm/model/objects/Food.dart';
+import 'package:kcalm/model/objects/FoodSearchResult.dart';
+
 
 class Model{ //SINGLETON
   Model._();
@@ -8,10 +12,16 @@ class Model{ //SINGLETON
   static final Model instance = Model._();
 
   DatabaseManager _databaseManager = DatabaseManager();
+  RestManager _restManager = RestManager();
 
   //nei test uso un db in memoria
   void usaDatabase(DatabaseManager databaseManager){
     _databaseManager = databaseManager;
+  }
+
+  //uso sempre nei test
+  void usaRest(RestManager restManger){
+    _restManager=restManger;
   }
 
   Future<void> creaProfilo(UserProfile profilo) => _databaseManager.creaProfilo(profilo);
@@ -20,4 +30,6 @@ class Model{ //SINGLETON
   Future<void> aggiornaProfilo(UserProfile profilo) => _databaseManager.aggiornaProfilo(profilo);
   Future<int> aggiungiVoce(DiaryEntry voce) => _databaseManager.aggiungiVoce(voce);
   Future<List<DiaryEntry>> vociDelGiorno(DateTime giorno) => _databaseManager.vociDelGiorno(giorno);
+  Future<List<FoodSearchResult>> cercaAlimenti(String testo) => _restManager.cercaAlimenti(testo);
+  Future<Food?> foodDaBarCode(String barcode) => _restManager.foodDaBarCode(barcode);
 }
