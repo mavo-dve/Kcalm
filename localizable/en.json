@@ -70,5 +70,8 @@
   "fat": "Fat",
   "add_to_diary": "Add to diary",
   "food_added": "Added to diary",
-  "no_nutrients": "Nutrition facts not available for this product"
+  "no_nutrients": "Nutrition facts not available for this product",
+
+  "scan_barcode": "Scan barcode",
+  "scan_hint": "Fit the barcode inside the frame"
 }

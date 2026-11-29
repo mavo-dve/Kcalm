@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:kcalm/UI/behaviors/AppLocalizations.dart';
+import 'package:kcalm/UI/pages/ScannerPage.dart';
 import 'package:kcalm/UI/widgets/sheets/FoodDetailSheet.dart';
 import 'package:kcalm/model/Model.dart';
 import 'package:kcalm/model/objects/Enums.dart';
@@ -67,12 +68,12 @@ class _AddFoodPageState extends State<AddFoodPage> {
     }
   }
 
-  Future<void> _apriAlimento(FoodSearchResult risultato) async{
+  Future<void> _apriAlimento(String codice) async{
     final testi = AppLocalizations.of(context);
     final messaggi = ScaffoldMessenger.of(context);
 
-    setState(()=> _codiceInApertura = risultato.codiceBarre);
-    final alimento = await _leggiAlimento(risultato.codiceBarre);
+    setState(()=> _codiceInApertura = codice);
+    final alimento = await _leggiAlimento(codice);
     if(!mounted) return;
     setState(()=> _codiceInApertura = null);
 
@@ -100,6 +101,15 @@ class _AddFoodPageState extends State<AddFoodPage> {
     }
   }
 
+  Future<void> _scansiona() async{
+    final codice = await Navigator.push<String>(
+        context,
+        MaterialPageRoute(builder: (_) => const ScannerPage())
+    );
+    if(codice == null || !mounted) return; //utente tornato indietro senza leggere nulla
+    await _apriAlimento(codice);
+  }
+
   @override
   void dispose(){
     _timer?.cancel();
@@ -123,7 +133,14 @@ class _AddFoodPageState extends State<AddFoodPage> {
                 hintText: testi.translate('search_food'),
                 leading: const Icon(Icons.search),
                 autoFocus: widget.pasto != null,
-                onChanged: _testoCambiato
+                onChanged: _testoCambiato,
+                trailing: [ //pulsante per scansionare
+                  IconButton(
+                    icon: const Icon(Icons.qr_code_scanner),
+                    tooltip: testi.translate('scan_barcode'),
+                    onPressed: _scansiona,
+                  ),
+                ],
               ),
             )
         ),
@@ -155,7 +172,7 @@ class _AddFoodPageState extends State<AddFoodPage> {
             height:20,
             child: CircularProgressIndicator(strokeWidth: 2),
           ) : const Icon(Icons.chevron_right),
-          onTap: _codiceInApertura == null ? () => _apriAlimento(risultato) : null, // foodDaBarCode + foglio grammi
+          onTap: _codiceInApertura == null ? () => _apriAlimento(risultato.codiceBarre) : null, // foodDaBarCode + foglio grammi
         );
       }
     );
