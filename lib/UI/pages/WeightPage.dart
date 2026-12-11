@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kcalm/UI/behaviors/AppLocalizations.dart';
+import 'package:kcalm/UI/widgets/charts/WeightChart.dart';
 import 'package:kcalm/UI/widgets/dialogs/WeightDialog.dart';
 import 'package:kcalm/model/providers/ProfileProvider.dart';
 import 'package:kcalm/model/providers/WeightProvider.dart';
+import 'package:kcalm/model/support/extensions/WeightPoints.dart';
 
 class WeightPage extends ConsumerStatefulWidget {
   const WeightPage({super.key});
@@ -71,7 +73,19 @@ class _WeightPageState extends ConsumerState<WeightPage> {
                 ),
               ),
               const SizedBox(height: 8),
-              //la prox sessione va al grafico
+              //Card grafico
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 20, 20, 12),
+                  child: lista.ultimaPerGiorno.length < 2 ? Center(
+                    child: Text(testi.translate('chart_need_more'))
+                  ) : WeightChart(
+                      pesate: lista.ultimaPerGiorno,
+                      pesoObiettivo: profilo.pesoObiettivoKg
+                  )
+                ),
+              ),
+              const SizedBox(height: 8),
               for(var i = 0; i < recenti.length; i++)
                 ListTile(
                   leading: const Icon(Icons.monitor_weight_outlined),

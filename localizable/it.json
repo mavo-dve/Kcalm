@@ -80,5 +80,7 @@
   "to_goal": "all'obiettivo",
   "goal_reached": "Obiettivo raggiunto!",
   "cancel": "Annulla",
-  "save": "Salva"
+  "save": "Salva",
+
+  "chart_need_more": "Aggiungi un'altra pesata in un giorno diverso per vedere il grafico"
 }

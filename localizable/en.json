@@ -80,5 +80,7 @@
   "to_goal": "to goal",
   "goal_reached": "Goal reached!",
   "cancel": "Cancel",
-  "save": "Save"
+  "save": "Save",
+
+  "chart_need_more": "Log another weigh-in on a different day to see the chart"
 }
