@@ -9,13 +9,15 @@ class MealSection extends StatelessWidget {
   final IconData icona;
   final List<DiaryEntry> voci;
   final VoidCallback onAggiungi;
+  final ValueChanged<DiaryEntry> onElimina;
 
   const MealSection({
     super.key,
     required this.titolo,
     required this.icona,
     required this.voci,
-    required this.onAggiungi
+    required this.onAggiungi,
+    required this.onElimina
   });
 
   @override
@@ -34,7 +36,7 @@ class MealSection extends StatelessWidget {
             trailing: IconButton(
               icon: const Icon(Icons.add_circle_outline),
               tooltip: testi.translate('add'),
-              onPressed: onAggiungi,
+              onPressed: onAggiungi
             ),
           ),
           if(voci.isEmpty)
@@ -44,11 +46,22 @@ class MealSection extends StatelessWidget {
             )
           else
             for(final voce in voci)
-              ListTile(
-                 dense: true,
-                 title: Text(voce.alimento.nome),
-                 subtitle: Text('${voce.quantita.round()} ${voce.alimento.unita.name}'),
-                 trailing: Text('${voce.kcal.round()} kcal'),
+              Dismissible(
+                key: ValueKey(voce.id),
+                direction: DismissDirection.endToStart,
+                background: Container(
+                  color: colori.errorContainer,
+                  alignment: Alignment.centerRight,
+                  padding: const EdgeInsets.only(right: 20),
+                  child: Icon(Icons.delete_outline, color: colori.onErrorContainer),
+                ),
+                onDismissed: (_) => onElimina(voce),
+                child: ListTile(
+                  dense: true,
+                  title: Text(voce.alimento.nome),
+                  subtitle: Text('${voce.quantita.round()} ${voce.alimento.unita.name}'),
+                  trailing: Text('${voce.kcal.round()} kcal'),
+                ),
               )
         ],
       ),

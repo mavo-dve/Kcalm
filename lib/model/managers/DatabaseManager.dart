@@ -304,4 +304,10 @@ class DatabaseManager{
         registrato: DateTime.fromMillisecondsSinceEpoch(riga['registrato_ms'] as int)
     )).toList();
   }
+
+  Future<void> eliminaVoce(int id) async{
+    final db = await _initDatabase();
+    await db.delete('diario', where: 'id = ?', whereArgs: [id]);
+  }
+
 }

@@ -19,4 +19,14 @@ class Diary extends _$Diary{
     ref.invalidateSelf();
     await future;
   }
+
+  Future<void> eliminaVoce(DiaryEntry voce) async{
+    final id=voce.id;
+    if(id==null) return;
+    //tolgo la voce dallo stato, sparisce subito dalla lista
+    final attuali = state.value ?? [];
+    state=AsyncData(attuali.where((v) => v.id != id).toList());
+    await Model.instance.eliminaVoce(id);
+  }
+
 }
