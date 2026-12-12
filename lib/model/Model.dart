@@ -34,4 +34,5 @@ class Model{ //SINGLETON
   Future<List<FoodSearchResult>> cercaAlimenti(String testo) => _restManager.cercaAlimenti(testo);
   Future<Food?> foodDaBarCode(String barcode) => _restManager.foodDaBarCode(barcode);
   Future<List<WeightEntry>> pesate() => _databaseManager.pesate();
+  Future<void> eliminaVoce(int id) => _databaseManager.eliminaVoce(id);
 }

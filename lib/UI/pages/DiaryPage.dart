@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kcalm/UI/behaviors/AppLocalizations.dart';
 import 'package:kcalm/UI/widgets/cards/MealSection.dart';
 import 'package:kcalm/UI/widgets/charts/CalorieRing.dart';
+import 'package:kcalm/model/objects/DiaryEntry.dart';
 import 'package:kcalm/model/objects/Enums.dart';
 import 'package:kcalm/model/providers/DiaryProvider.dart';
 import 'package:kcalm/model/providers/ProfileProvider.dart';
@@ -18,6 +19,24 @@ class DiaryPage extends ConsumerStatefulWidget {
 }
 
 class _DiaryPageState extends ConsumerState<DiaryPage> {
+
+  void _elimina(DiaryEntry voce){
+    final testi = AppLocalizations.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final diario=ref.read(diaryProvider.notifier);
+
+    diario.eliminaVoce(voce);
+    messenger.hideCurrentSnackBar();
+    messenger.showSnackBar(
+     SnackBar(
+       content: Text(testi.translate('entry_deleted')),
+       action: SnackBarAction(
+         label: testi.translate('undo'),
+         onPressed: () => diario.aggiungiVoce(voce)
+       ),
+     )
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +133,8 @@ class _DiaryPageState extends ConsumerState<DiaryPage> {
                     voci: vociDelGiorno.where((v)=> v.pasto == meal).toList(),
                     onAggiungi: () => Navigator.push(
                       context, MaterialPageRoute(builder: (_) => AddFoodPage(pasto: meal))
-                    )
+                    ),
+                    onElimina: _elimina
                 ),
             ],
           );

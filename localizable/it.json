@@ -88,5 +88,8 @@
   "years": "anni",
   "your_goal": "Obiettivo",
   "activity_level": "Livello di attività",
-  "goal_weight_title": "Peso obiettivo"
+  "goal_weight_title": "Peso obiettivo",
+
+  "entry_deleted": "Alimento rimosso",
+  "undo": "Annulla"
 }

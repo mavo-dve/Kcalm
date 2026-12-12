@@ -66,6 +66,44 @@ void main(){
       expect(voci.length, 1);
       expect(voci.first.pasto, MealType.cena);
     });
+
+    test('eliminaVoce toglie subito la voce dallo stato e dal db', () async{
+      final container = ProviderContainer.test();
+      final notifier = container.read(diaryProvider.notifier);
+      await notifier.aggiungiVoce(DiaryEntry.daAlimento(alimento: penne, pasto: MealType.pranzo, quantita: 80, momento: adesso));
+      final voce = (await container.read(diaryProvider.future)).first;
+
+      final eliminazione = notifier.eliminaVoce(voce);
+      // prima che il db risponda la lista è già vuota (serve al Dismissible)
+      expect(container.read(diaryProvider).value, isEmpty);
+      await eliminazione;
+
+      expect(await Model.instance.vociDelGiorno(adesso), isEmpty);
+    });
+
+    test('annulla: dopo eliminaVoce, aggiungiVoce rimette la voce', () async{
+      final container = ProviderContainer.test();
+      final notifier = container.read(diaryProvider.notifier);
+      await notifier.aggiungiVoce(DiaryEntry.daAlimento(alimento: penne, pasto: MealType.pranzo, quantita: 80, momento: adesso));
+      final voce = (await container.read(diaryProvider.future)).first;
+
+      await notifier.eliminaVoce(voce);
+      await notifier.aggiungiVoce(voce);
+
+      final voci = await container.read(diaryProvider.future);
+      expect(voci.length, 1);
+      expect(voci.first.kcal, closeTo(287.2, 0.01));
+    });
+
+    test('eliminaVoce di una voce senza id non fa niente', () async{
+      final container = ProviderContainer.test();
+      final notifier = container.read(diaryProvider.notifier);
+      await notifier.aggiungiVoce(DiaryEntry.daAlimento(alimento: penne, pasto: MealType.pranzo, quantita: 80, momento: adesso));
+
+      await notifier.eliminaVoce(DiaryEntry.daAlimento(alimento: penne, pasto: MealType.cena, quantita: 50, momento: adesso));
+
+      expect((await container.read(diaryProvider.future)).length, 1);
+    });
   });
 
 }

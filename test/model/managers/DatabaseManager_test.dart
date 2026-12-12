@@ -117,6 +117,31 @@ void main(){
       expect((await manager.vociDelGiorno(DateTime(2026, 11, 5))).length, 1);
     });
 
+    test('eliminaVoce toglie la voce ma l alimento resta salvato', () async{
+      final voce = DiaryEntry.daAlimento(alimento: penne, pasto: MealType.pranzo, quantita: 80, momento: DateTime(2026, 11, 6, 13, 5));
+      final id = await manager.aggiungiVoce(voce);
+      final alimentoId = (await manager.vociDelGiorno(DateTime(2026, 11, 6))).first.alimento.id;
+
+      await manager.eliminaVoce(id);
+
+      expect(await manager.vociDelGiorno(DateTime(2026, 11, 6)), isEmpty);
+      // stesso codice a barre -> stesso id: l alimento è ancora nel db
+      expect(await manager.salvaAlimento(penne), alimentoId);
+    });
+
+    test('eliminaVoce toglie solo la voce indicata', () async{
+      final pranzo = DiaryEntry.daAlimento(alimento: penne, pasto: MealType.pranzo, quantita: 80, momento: DateTime(2026, 11, 6, 13, 5));
+      final cena = DiaryEntry.daAlimento(alimento: penne, pasto: MealType.cena, quantita: 100, momento: DateTime(2026, 11, 6, 20, 30));
+      final idPranzo = await manager.aggiungiVoce(pranzo);
+      await manager.aggiungiVoce(cena);
+
+      await manager.eliminaVoce(idPranzo);
+
+      final voci = await manager.vociDelGiorno(DateTime(2026, 11, 6));
+      expect(voci.length, 1);
+      expect(voci.first.pasto, MealType.cena);
+    });
+
     test('pesate restituisce la prima pesata del profilo', () async{
       await manager.creaProfilo(profilo);
 
