@@ -114,5 +114,29 @@ void main() {
       expect(container.read(profileProvider), isNull);
       expect(await Model.instance.caricaProfilo(), isNull);
     });
+
+    test('aggiornaPesoObiettivo cambia solo il peso obiettivo, il budget resta uguale', () async{
+      final container = ProviderContainer.test();
+      final notifier = container.read(profileProvider.notifier);
+      await notifier.impostaProfilo(profilo);
+
+      await notifier.aggiornaPesoObiettivo(68.5);
+
+      final stato = container.read(profileProvider);
+      expect(stato?.pesoObiettivoKg, 68.5);
+      expect(stato?.pesoKg, 74.2);
+      expect(stato?.budgetGiornaliero, profilo.budgetGiornaliero);
+
+      final salvato = await Model.instance.caricaProfilo();
+      expect(salvato?.pesoObiettivoKg, 68.5);
+    });
+
+    test('aggiornaPesoObiettivo senza profilo non fa niente', () async{
+      final container = ProviderContainer.test();
+      await container.read(profileProvider.notifier).aggiornaPesoObiettivo(68.5);
+
+      expect(container.read(profileProvider), isNull);
+      expect(await Model.instance.caricaProfilo(), isNull);
+    });
   });
 }

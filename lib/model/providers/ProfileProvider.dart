@@ -47,4 +47,12 @@ class Profile extends _$Profile{
     await Model.instance.aggiornaProfilo(aggiornato);
   }
 
+  Future<void> aggiornaPesoObiettivo(double nuovoPesoObiettivo) async{
+    final attuale = state;
+    if(attuale == null) return;
+    final aggiornato=attuale.copyWith(pesoObiettivoKg: nuovoPesoObiettivo);
+    state=aggiornato;
+    await Model.instance.aggiornaProfilo(aggiornato);
+  }
+
 }
