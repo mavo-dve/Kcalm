@@ -82,5 +82,11 @@
   "cancel": "Annulla",
   "save": "Salva",
 
-  "chart_need_more": "Aggiungi un'altra pesata in un giorno diverso per vedere il grafico"
+  "chart_need_more": "Aggiungi un'altra pesata in un giorno diverso per vedere il grafico",
+
+  "daily_budget": "Il tuo budget giornaliero",
+  "years": "anni",
+  "your_goal": "Obiettivo",
+  "activity_level": "Livello di attività",
+  "goal_weight_title": "Peso obiettivo"
 }

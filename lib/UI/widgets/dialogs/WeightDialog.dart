@@ -4,10 +4,12 @@ import 'package:kcalm/model/support/Constants.dart';
 
 class WeightDialog extends StatefulWidget {
   final double pesoAttuale;
+  final String? titolo;
 
   const WeightDialog({
     super.key,
-    required this.pesoAttuale
+    required this.pesoAttuale,
+    this.titolo
   });
 
   @override
@@ -43,7 +45,7 @@ class _WeightDialogState extends State<WeightDialog> {
     final valore = _valore;
 
     return AlertDialog(
-      title: Text(testi.translate('new_weight')),
+      title: Text(widget.titolo ?? testi.translate('new_weight')),
       content: TextField(
         controller: _peso,
         autofocus: true,

@@ -73,7 +73,7 @@ class _WeightPageState extends ConsumerState<WeightPage> {
                 ),
               ),
               const SizedBox(height: 8),
-              //Card grafico
+              //Grafico peso
               Card(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(8, 20, 20, 12),

@@ -82,5 +82,11 @@
   "cancel": "Cancel",
   "save": "Save",
 
-  "chart_need_more": "Log another weigh-in on a different day to see the chart"
+  "chart_need_more": "Log another weigh-in on a different day to see the chart",
+
+  "daily_budget": "Your daily budget",
+  "years": "years",
+  "your_goal": "Goal",
+  "activity_level": "Activity level",
+  "goal_weight_title": "Goal weight"
 }
