@@ -91,5 +91,10 @@
   "goal_weight_title": "Peso obiettivo",
 
   "entry_deleted": "Alimento rimosso",
-  "undo": "Annulla"
+  "undo": "Annulla",
+
+  "reminder_colazione": "Hai fatto colazione?",
+  "reminder_pranzo": "Hai già pranzato?",
+  "reminder_cena": "Cosa hai mangiato a cena?",
+  "reminder_body": "Registralo nel diario per restare nel tuo budget"
 }

@@ -6,6 +6,7 @@ import 'package:kcalm/model/providers/ProfileProvider.dart';
 
 Future<void> main() async{
   WidgetsFlutterBinding.ensureInitialized();
+  await Model.instance.inizializzaNotifiche();
 
   final profilo = await Model.instance.caricaProfilo();
 

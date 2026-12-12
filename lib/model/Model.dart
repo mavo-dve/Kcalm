@@ -5,7 +5,9 @@ import 'package:kcalm/model/managers/RestManager.dart';
 import 'package:kcalm/model/objects/Food.dart';
 import 'package:kcalm/model/objects/FoodSearchResult.dart';
 import 'package:kcalm/model/objects/WeightEntry.dart';
-
+import 'package:kcalm/model/managers/NotificationManager.dart';
+import 'package:kcalm/model/objects/Enums.dart';
+import 'package:kcalm/model/support/MealReminders.dart';
 
 class Model{ //SINGLETON
   Model._();
@@ -14,6 +16,7 @@ class Model{ //SINGLETON
 
   DatabaseManager _databaseManager = DatabaseManager();
   RestManager _restManager = RestManager();
+  final NotificationManager _notificationManager= NotificationManager();
 
   //nei test uso un db in memoria
   void usaDatabase(DatabaseManager databaseManager){
@@ -35,4 +38,18 @@ class Model{ //SINGLETON
   Future<Food?> foodDaBarCode(String barcode) => _restManager.foodDaBarCode(barcode);
   Future<List<WeightEntry>> pesate() => _databaseManager.pesate();
   Future<void> eliminaVoce(int id) => _databaseManager.eliminaVoce(id);
+  Future<List<DiaryEntry>> vociDal(DateTime inizio) => _databaseManager.vociDal(inizio);
+  Future<void> inizializzaNotifiche() => _notificationManager.inizializza();
+  Future<bool> chiediPermessoNotifiche() => _notificationManager.chiediPermesso();
+
+  //ricalcola i promemoria in base allo storico del diario
+  Future<void> aggiornaPromemoria(Map<MealType, String> titolo, String corpo) async{
+    final adesso = DateTime.now();
+    final storico=await vociDal(
+      DateTime(adesso.year, adesso.month, adesso.day - MealReminders.giorniIndietro)
+    );
+    final lista = MealReminders.prossimi(adesso, storico);
+    await _notificationManager.programma(lista, titolo, corpo);
+  }
+
 }

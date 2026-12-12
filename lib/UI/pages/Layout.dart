@@ -1,24 +1,51 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kcalm/UI/pages/DiaryPage.dart';
 import 'package:kcalm/UI/pages/AddFoodPage.dart';
 import 'package:kcalm/UI/pages/WeightPage.dart';
 import 'package:kcalm/UI/pages/ProfilePage.dart';
 import 'package:kcalm/UI/behaviors/AppLocalizations.dart';
+import 'package:kcalm/model/Model.dart';
+import 'package:kcalm/model/providers/DiaryProvider.dart';
+import 'package:kcalm/model/support/MealReminders.dart';
 
-class Layout extends StatefulWidget{
+class Layout extends ConsumerStatefulWidget{
   const Layout({super.key});
 
   @override
-  State<Layout> createState() => _LayoutState();
+  ConsumerState<Layout> createState() => _LayoutState();
 }
 
-class _LayoutState extends State<Layout>{
+class _LayoutState extends ConsumerState<Layout>{
   int _indice = 0;
+
+  @override
+  void initState(){
+    super.initState();
+    Model.instance.chiediPermessoNotifiche();
+  }
+
+  void _aggiornaPromemoria(){
+    final testi = AppLocalizations.of(context);
+    final titoli = {
+      for(final pasto in MealReminders.orariDefault.keys) pasto:
+          testi.translate('reminder_${pasto.name}')
+    };
+    Model.instance.aggiornaPromemoria(
+        titoli,
+        testi.translate('reminder_body')
+    );
+  }
 
   /// Navigation Bar
   @override
   Widget build(BuildContext context){
     final appLocalizations = AppLocalizations.of(context);
+
+    //ogni volta che il diario cambia (anche all'avio banalmente) ricorcalolo i promemoria
+    ref.listen(diaryProvider, (_, voci){
+      if(voci.hasValue) _aggiornaPromemoria();
+    });
 
     return Scaffold(
       body: IndexedStack(

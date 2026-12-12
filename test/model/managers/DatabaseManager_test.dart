@@ -129,6 +129,19 @@ void main(){
       expect(await manager.salvaAlimento(penne), alimentoId);
     });
 
+    test('vociDal restituisce le voci da quella data fino a oggi', () async{
+      final adesso = DateTime.now();
+      final oggi = DateTime(adesso.year, adesso.month, adesso.day, 12, 0);
+      await manager.aggiungiVoce(DiaryEntry.daAlimento(alimento: penne, pasto: MealType.pranzo, quantita: 80, momento: oggi));
+      await manager.aggiungiVoce(DiaryEntry.daAlimento(alimento: penne, pasto: MealType.cena, quantita: 100, momento: DateTime(oggi.year, oggi.month, oggi.day - 3, 20, 30)));
+      await manager.aggiungiVoce(DiaryEntry.daAlimento(alimento: penne, pasto: MealType.cena, quantita: 100, momento: DateTime(oggi.year, oggi.month, oggi.day - 20, 20, 30)));
+
+      final voci = await manager.vociDal(DateTime(oggi.year, oggi.month, oggi.day - 14));
+
+      // quella di 20 giorni fa resta fuori
+      expect(voci.length, 2);
+    });
+
     test('eliminaVoce toglie solo la voce indicata', () async{
       final pranzo = DiaryEntry.daAlimento(alimento: penne, pasto: MealType.pranzo, quantita: 80, momento: DateTime(2026, 11, 6, 13, 5));
       final cena = DiaryEntry.daAlimento(alimento: penne, pasto: MealType.cena, quantita: 100, momento: DateTime(2026, 11, 6, 20, 30));
