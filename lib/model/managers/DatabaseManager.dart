@@ -265,10 +265,29 @@ class DatabaseManager{
   }
 
   /// voci del giorno
-  Future<List<DiaryEntry>> vociDelGiorno(DateTime giorno) async{
+  Future<List<DiaryEntry>> vociDelGiorno(DateTime giorno) =>
+      _vociTra(
+          DateTime(giorno.year, giorno.month, giorno.day),
+          DateTime(giorno.year, giorno.month, giorno.day + 1)
+      );
+
+  //voci da una data fino a oggi compreso (per i promemoriq)
+  Future<List<DiaryEntry>> vociDal(DateTime inizio){
+    final adesso = DateTime.now();
+    return _vociTra(
+        DateTime(inizio.year, inizio.month, inizio.day),
+        DateTime(adesso.year, adesso.month, adesso.day +1)
+    );
+  }
+
+  Future<void> eliminaVoce(int id) async{
     final db = await _initDatabase();
-    final inizio = DateTime(giorno.year, giorno.month, giorno.day);
-    final fine = DateTime(giorno.year, giorno.month, giorno.day+1);
+    await db.delete('diario', where: 'id = ?', whereArgs: [id]);
+  }
+
+
+  Future<List<DiaryEntry>> _vociTra(DateTime inizio, DateTime fine) async{
+    final db = await _initDatabase();
 
     final righe = await db.rawQuery('''
       SELECT d.id, d.alimento_id, d.pasto, d.quantita, d.kcal,
@@ -284,15 +303,15 @@ class DatabaseManager{
     return righe.map((riga) => DiaryEntry(
         id: riga['id'] as int,
         alimento: Food(
-          id: riga['alimento_id'] as int,
-          codiceBarre: riga['codice_barre'] as String?,
-          marca: riga['marca'] as String?,
-          nome: riga['nome'] as String,
-          unita: Unit.values.byName(riga['unita'] as String),
-          kcal100: (riga['kcal_100'] as num).toDouble(),
-          carboidrati100: (riga['carboidrati_100'] as num).toDouble(),
-          proteine100: (riga['proteine_100'] as num).toDouble(),
-          grassi100: (riga['grassi_100'] as num).toDouble()
+            id: riga['alimento_id'] as int,
+            codiceBarre: riga['codice_barre'] as String?,
+            marca: riga['marca'] as String?,
+            nome: riga['nome'] as String,
+            unita: Unit.values.byName(riga['unita'] as String),
+            kcal100: (riga['kcal_100'] as num).toDouble(),
+            carboidrati100: (riga['carboidrati_100'] as num).toDouble(),
+            proteine100: (riga['proteine_100'] as num).toDouble(),
+            grassi100: (riga['grassi_100'] as num).toDouble()
         ),
         pasto: MealType.values.byName(riga['pasto'] as String),
         quantita: (riga['quantita'] as num).toDouble(),
@@ -303,11 +322,6 @@ class DatabaseManager{
         giorno: DateTime.fromMillisecondsSinceEpoch(riga['data_ms'] as int),
         registrato: DateTime.fromMillisecondsSinceEpoch(riga['registrato_ms'] as int)
     )).toList();
-  }
-
-  Future<void> eliminaVoce(int id) async{
-    final db = await _initDatabase();
-    await db.delete('diario', where: 'id = ?', whereArgs: [id]);
   }
 
 }

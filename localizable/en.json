@@ -91,5 +91,10 @@
   "goal_weight_title": "Goal weight",
 
   "entry_deleted": "Food removed",
-  "undo": "Undo"
+  "undo": "Undo",
+
+  "reminder_colazione": "Had breakfast yet?",
+  "reminder_pranzo": "Have you had lunch?",
+  "reminder_cena": "What did you have for dinner?",
+  "reminder_body": "Log it in your diary to stay within your budget"
 }
