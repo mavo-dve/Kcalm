@@ -40,7 +40,7 @@ final class ProfileProvider extends $NotifierProvider<Profile, UserProfile?> {
   }
 }
 
-String _$profileHash() => r'2d7b47227b6d18ff73c543b16143438d0f1d71ef';
+String _$profileHash() => r'40298e701ae00f967d1a31c7c5204cd9eb1fa6b0';
 
 abstract class _$Profile extends $Notifier<UserProfile?> {
   UserProfile? build();

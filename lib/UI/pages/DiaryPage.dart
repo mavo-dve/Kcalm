@@ -10,6 +10,8 @@ import 'package:kcalm/model/providers/ProfileProvider.dart';
 import 'package:kcalm/model/providers/SelectedDayProvider.dart';
 import 'package:kcalm/model/support/extensions/DiaryTotals.dart';
 import 'package:kcalm/UI/pages/AddFoodPage.dart';
+import 'package:kcalm/model/providers/StepsProvider.dart';
+import 'package:kcalm/model/support/StepCalculator.dart';
 
 class DiaryPage extends ConsumerStatefulWidget {
   const DiaryPage({super.key});
@@ -56,7 +58,13 @@ class _DiaryPageState extends ConsumerState<DiaryPage> {
       );
     }
 
-    const bruciate = 0;
+    final passi = ref.watch(stepsProvider).value ?? 0;
+    final bruciate = StepCalculator.kcalBruciate(
+      passi: passi,
+      pesoKg: profilo.pesoKg,
+      altezzaCm: profilo.altezzaCm,
+      attivita: profilo.attivita
+    );
     final totali=profilo.budgetGiornaliero+bruciate;
 
     return Scaffold(
@@ -120,6 +128,15 @@ class _DiaryPageState extends ConsumerState<DiaryPage> {
                               '${profilo.budgetGiornaliero}',
                               testi.translate('budget')
                           ),
+                        ],
+                      ),
+                      const SizedBox(height: 16),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.directions_walk, size:20),
+                          const SizedBox(width: 4),
+                          Text('$passi ${testi.translate('steps')}')
                         ],
                       ),
                     ],
