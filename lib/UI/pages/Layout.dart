@@ -8,6 +8,8 @@ import 'package:kcalm/UI/behaviors/AppLocalizations.dart';
 import 'package:kcalm/model/Model.dart';
 import 'package:kcalm/model/providers/DiaryProvider.dart';
 import 'package:kcalm/model/support/MealReminders.dart';
+import 'dart:async';
+import 'package:kcalm/model/providers/StepsProvider.dart';
 
 class Layout extends ConsumerStatefulWidget{
   const Layout({super.key});
@@ -18,11 +20,29 @@ class Layout extends ConsumerStatefulWidget{
 
 class _LayoutState extends ConsumerState<Layout>{
   int _indice = 0;
+  StreamSubscription<void>? _passi;
 
   @override
   void initState(){
     super.initState();
-    Model.instance.chiediPermessoNotifiche();
+    _avviaPermessi();
+  }
+
+  //un permesso alla volta: Android non mostra due richieste insime
+  Future<void> _avviaPermessi() async{
+    await Model.instance.chiediPermessoNotifiche();
+    final concesso = await Model.instance.chiediPermessoPassi();
+    if(!concesso || !mounted) return;
+    _passi = Model.instance.seguiPassi().listen(
+        (_) => ref.invalidate(stepsProvider), // passi salvati: il diario si aggiona
+        onError: (_) {}
+    );
+  }
+
+  @override
+  void dispose(){
+    _passi?.cancel();
+    super.dispose();
   }
 
   void _aggiornaPromemoria(){

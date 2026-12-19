@@ -324,4 +324,29 @@ class DatabaseManager{
     )).toList();
   }
 
+  //passi salvati per quel giorno, 0 se non ne ce ne sono
+  Future<int> passiDelGiorno(DateTime giorno) async{
+    final db = await _initDatabase();
+    final righe = await db.query(
+      'passi',
+      where: 'data_ms = ?',
+      whereArgs: [DateTime(giorno.year, giorno.month, giorno.day).millisecondsSinceEpoch]
+    );
+    return righe.isEmpty ? 0 : righe.first['passi'] as int;
+  }
+
+  //somma i passi nuovi a quelli già salvati per quel giorno
+  Future<void> aggiungiPassi(DateTime giorno, int nuovi) async{
+    final db = await _initDatabase();
+    final salvati = await passiDelGiorno(giorno);
+    await db.insert(
+      'passi',
+      {
+        'data_ms': DateTime(giorno.year, giorno.month, giorno.day).millisecondsSinceEpoch,
+        'passi': salvati + nuovi,
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace // una sola riga per giorno
+    );
+  }
+
 }
