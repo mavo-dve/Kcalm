@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- sagoma bianca per le notifiche -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M5.29 7.59C2.24 10.65 2.24 15.6 5.29 18.71C6.93 14.86 9.88 11.65 13.57 9.75C10.46 12.39 8.24 16.07 7.51 20.24C10.41 21.61 13.99 21.13 16.41 18.71C20.37 14.81 21 3 21 3C21 3 9.19 3.64 5.29 7.59Z" />
+</vector>
