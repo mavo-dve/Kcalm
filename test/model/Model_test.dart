@@ -14,7 +14,7 @@ void main(){
       final client = MockClient((richiesta) async{
         if(richiesta.url.path.contains('search')){
           return http.Response(jsonEncode({
-            'hits': [{'code': '8001250160416', 'product_name': 'Penne Rigate n.41', 'brands': ['xx:de-cecco']}],
+            'hits': [{'code': '8001250160416', 'product_name': 'Penne Rigate n.41', 'brands': ['xx:de-cecco'], 'nutriments': {'energy-kcal_100g': 350}}],
           }), 200);
         }
         return http.Response(jsonEncode({

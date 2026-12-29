@@ -60,26 +60,24 @@ class _AddFoodPageState extends State<AddFoodPage> {
     }
   }
 
-  Future<Food?> _leggiAlimento(String codice) async{
-    try{
-      return await Model.instance.foodDaBarCode(codice);
-    }catch(e){
-      return null; // senza rete da prodotto non disponobile
-    }
-  }
-
   Future<void> _apriAlimento(String codice) async{
     final testi = AppLocalizations.of(context);
     final messaggi = ScaffoldMessenger.of(context);
 
     setState(()=> _codiceInApertura = codice);
-    final alimento = await _leggiAlimento(codice);
+    Food? alimento;
+    var messaggio = 'no_nutrients';
+    try{
+      alimento = await Model.instance.foodDaBarCode(codice);
+    }catch(e){
+      messaggio = 'errore_ricerca'; // senza rete o troppe richieste
+    }
     if(!mounted) return;
     setState(()=> _codiceInApertura = null);
 
     if(alimento == null){
       messaggi.showSnackBar(SnackBar(
-        content: Text(testi.translate('no_nutrients')),
+        content: Text(testi.translate(messaggio)),
       ));
       return;
     }
@@ -89,7 +87,7 @@ class _AddFoodPageState extends State<AddFoodPage> {
         isScrollControlled: true, //foglio slae sopra la testiera
         showDragHandle: true,
         builder: (_) => FoodDetailSheet(
-            alimento: alimento,
+            alimento: alimento!,
             pastoIniziale: widget.pasto ?? MealType.daOrario(DateTime.now())
         )
     );

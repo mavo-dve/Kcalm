@@ -11,9 +11,10 @@ void main(){
   // risposte copiate dalla struttura vera di Open Food Facts
   final rispostaRicerca = {
     'hits': [
-      {'code': '8001250160416', 'product_name': 'Penne Rigate n.41', 'brands': ['xx:de-cecco', 'xx:DeCecco']},
-      {'code': '8004348133682', 'product_name': 'Penne rigate', 'brands': ['xx:sigma']},
-      {'code': '20626198', 'product_name': 'Mezze penne rigate'},
+      {'code': '8001250160416', 'product_name': 'Penne Rigate n.41', 'brands': ['xx:de-cecco', 'xx:DeCecco'], 'nutriments': {'energy-kcal_100g': 350}},
+      {'code': '8004348133682', 'product_name': 'Penne rigate', 'brands': ['xx:sigma'], 'nutriments': {'energy-kcal_100g': 350}},
+      {'code': '2020037003858', 'product_name': 'Penne senza valori', 'nutriments': {}},
+      {'code': '20626198', 'product_name': 'Mezze penne rigate', 'nutriments': {'energy-kcal_100g': 350}},
     ],
     'page': 1,
     'page_size': 20,
@@ -50,6 +51,12 @@ void main(){
       expect(risultati.first.codiceBarre, '8001250160416');
       expect(risultati.first.nome, 'Penne Rigate n.41');
       expect(risultati.first.marca, 'de-cecco');
+    });
+
+    test('i prodotti senza kcal non compaiono nei risultati', () async{
+      final risultati = await managerCon(rispostaRicerca).cercaAlimenti('penne');
+
+      expect(risultati.any((r) => r.nome == 'Penne senza valori'), isFalse);
     });
 
     test('un risultato senza marca ha marca null', () async{
@@ -110,6 +117,11 @@ void main(){
       final manager = managerCon({'code': '8000000000017', 'status': 0, 'status_verbose': 'product not found'});
 
       expect(await manager.foodDaBarCode('8000000000017'), isNull);
+    });
+
+    test('un errore del server lancia un eccezione, 404 -> null', () async{
+      expect(managerCon({}, codice: 429).foodDaBarCode('123'), throwsA(isA<Exception>()));
+      expect(await managerCon({}, codice: 404).foodDaBarCode('123'), isNull);
     });
 
     test('prodotto senza kcal -> null', () async{
