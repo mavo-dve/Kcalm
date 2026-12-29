@@ -16,7 +16,7 @@ class RestManager {
   Future<List<FoodSearchResult>> cercaAlimenti(String testo) async{
     final url = Uri.parse(ConfigApi.urlRicerca).replace(queryParameters: {
       'q': testo,
-      'page_size': '20',
+      'page_size': '50',
       'langs': 'it'
     });
     final risposta = await _client.get(url, headers: _intestazioni);
@@ -26,7 +26,9 @@ class RestManager {
 
     final dati = jsonDecode(risposta.body) as Map<String, dynamic>;
     final risultati = (dati['hits'] as List?) ?? [];
-    return risultati.map( (r) => FoodSearchResult(
+    // scarto i prodotti senza kcal: non si potrebbero aggiungere al diario
+    final completi = risultati.where((r) => r['nutriments']?['energy-kcal_100g'] != null);
+    return completi.map( (r) => FoodSearchResult(
       codiceBarre: r['code'] as String,
       nome: r['product_name'] as String? ?? '',
       marca: _marcaDaLista(r['brands'])
@@ -37,7 +39,10 @@ class RestManager {
   Future<Food?> foodDaBarCode(String barcode) async{
     final url = Uri.parse('${ConfigApi.urlFood}/$barcode.json').replace(queryParameters: {'fields':'code,product_name,brands,nutriments'});
     final risposta = await _client.get(url, headers: _intestazioni);
-    if(risposta.statusCode != 200) return null;
+    if(risposta.statusCode == 404) return null; // prodotto non trovato
+    if(risposta.statusCode != 200){ // per esempio 429: troppe richieste
+      throw Exception('Lettura non riuscita: ${risposta.statusCode}');
+    }
 
     final dati = jsonDecode(risposta.body) as Map<String, dynamic>;
     if(dati['status'] != 1) return null;

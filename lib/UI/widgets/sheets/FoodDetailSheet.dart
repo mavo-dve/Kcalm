@@ -79,7 +79,7 @@ class _FoodDetailSheetState extends ConsumerState<FoodDetailSheet> {
     final quantita = _quantita;
     final unita = alimento.unita.name;
 
-    return Padding(
+    return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(24, 0, 24, 24 + MediaQuery.viewInsetsOf(context).bottom),
       child: Column(
         mainAxisSize: MainAxisSize.min,

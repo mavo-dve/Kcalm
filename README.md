@@ -65,7 +65,7 @@ lib/
     ├── objects/      profilo, alimenti, voci del diario, pesate
     ├── providers/    stato dell'app
     ├── support/      calcoli e costanti
-    └── Model.dart 
+    └── Model.dart
 ```
 
 I dati restano sul telefono, in un database SQLite con cinque tabelle: `profilo`, `alimenti`, `diario`, `pesi` e `passi`.
